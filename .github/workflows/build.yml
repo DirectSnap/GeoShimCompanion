@@ -7,20 +7,18 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Dependencies & RootHide Theos
+      - name: Install Theos & RootHide SDK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          sudo apt-get update && sudo apt-get install -y fakeroot ldid xz-utils zip curl git clang
           gh repo clone roothide/theos $HOME/theos -- --recursive
-          mkdir -p $HOME/theos/sdks $HOME/theos/toolchain/linux/iphone
+          mkdir -p $HOME/theos/sdks
           gh release download -R theos/sdks -p "iPhoneOS16.5.sdk.tar.xz" -O - | tar -xJ -C $HOME/theos/sdks
-          gh release download -R sbingner/llvm-project -p "linux-LLVM-14.0.0git.tar.xz" -O - | tar -xJ -C $HOME/theos/toolchain/linux/iphone --strip-components=1
 
       - name: Build RootHide .deb
         env:

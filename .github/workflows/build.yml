@@ -1,0 +1,31 @@
+name: Build GeoShim Companion (.deb)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Theos & RootHide SDK
+        run: |
+          git clone --recursive https://github.com $HOME/theos
+          mkdir -p $HOME/theos/sdks
+          curl -L https://github.com | tar -xJ -C $HOME/theos/sdks
+
+      - name: Build RootHide .deb
+        env:
+          THEOS: ${{ runner.home }}/theos
+        run: |
+          make package FINALPACKAGE=1
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoShimCompanion-roothide-deb
+          path: packages/*.deb

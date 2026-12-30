@@ -1,0 +1,9 @@
+Package: xyz.regulad.geoshim.ui
+Name: GeoShim Companion
+Version: 1.0.0
+Architecture: iphoneos-roothide
+Description: Address search and saved locations companion app for GeoShim.
+Maintainer: GeoShimUser
+Author: GeoShimUser
+Section: Utilities
+Depends: xyz.regulad.geoshim
